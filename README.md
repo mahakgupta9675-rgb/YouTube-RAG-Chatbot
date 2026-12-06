@@ -1,133 +1,140 @@
+# 🎥 YouTube Video Chatbot
 
-# 🎥 YouTube RAG Chatbot
+A multimodal AI-powered YouTube Video Chatbot built using Python, Streamlit, and Google Gemini. It allows users to interact with YouTube video content through natural language questions and receive AI-generated answers.
 
-An AI-powered YouTube chatbot that allows users to interact with video content by asking questions and receiving context-aware answers using Retrieval-Augmented Generation (RAG).
+## 🚀 Live Demo
 
-## 📌 Problem Statement
+**Try the application:**  
+https://youtube-rag-chatbot-vnnaawdhoduhfabcofnjfd.streamlit.app/
 
-Watching long YouTube videos to find specific information can be time-consuming. Users often need to search through entire videos to understand particular concepts or retrieve important details.
+## 📌 Project Overview
 
-This project addresses that problem by building an AI-powered chatbot that extracts YouTube video transcripts, processes the content, and answers user questions based on the video's information.
+Understanding long YouTube videos can be time-consuming. This project provides an AI-powered solution that allows users to ask questions directly about video content.
 
-## 🎯 Project Objectives
+Instead of manually watching an entire video or uploading a transcript, users simply provide a YouTube URL and interact with the video using natural language.
 
-- Extract transcripts from YouTube videos.
-- Convert video transcripts into manageable text chunks.
-- Generate semantic embeddings using Hugging Face.
-- Store embeddings in a FAISS vector database.
-- Retrieve relevant information based on user questions.
-- Generate context-aware answers using Google's Gemini LLM.
-- Support Hindi and English transcript retrieval and multilingual questions.
-- Provide a simple interactive web interface using Streamlit.
+The application uses Google's Gemini multimodal capabilities to understand video content and generate relevant responses.
+
+## 🎯 Key Features
+
+- YouTube URL-based video input.
+- AI-powered video understanding.
+- Natural language question answering.
+- Interactive chatbot interface.
+- Conversation history.
+- Follow-up question support.
+- English, Hindi, and Hinglish question support.
+- Cloud deployment using Streamlit Community Cloud.
 
 ## 🏗️ System Architecture
 
-```text
-             YouTube Video URL
-                    |
-                    v
-          YouTube Transcript API
-                    |
-                    v
-             Transcript Text
-                    |
-                    v
-             Text Splitting
-                    |
-                    v
-          Hugging Face Embeddings
-                    |
-                    v
-             FAISS Vector Store
-                    |
-                    v
-              User Question
-                    |
-                    v
-                Retriever
-                    |
-                    v
-           Relevant Text Chunks
-                    |
-                    v
-             Prompt Template
-                    |
-                    v
-               Gemini LLM
-                    |
-                    v
-             Generated Answer
-                    |
-                    v
-              Streamlit UI
-```
+The application follows a multimodal AI architecture.
 
-## 🛠️ Tech Stack
+1. **User Input:** User provides a public YouTube video URL.
+2. **URL Validation:** The application validates the YouTube URL.
+3. **Gemini API:** The video URL and user question are sent to Google's Gemini API.
+4. **Video Understanding:** Gemini processes the supported video input.
+5. **Response Generation:** Gemini generates an answer based on the video content.
+6. **Chat Interface:** Streamlit displays the response and maintains conversation history.
+
+## 🛠️ Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | Python | Core programming language |
-| Streamlit | Interactive web application |
-| LangChain | RAG pipeline orchestration |
-| YouTube Transcript API | Transcript extraction |
-| Hugging Face | Text embedding generation |
-| Sentence Transformers | Multilingual embedding model |
-| FAISS | Vector storage and similarity search |
-| Google Gemini | LLM-based answer generation |
-| Git & GitHub | Version control and source management |
+| Streamlit | Web application interface |
+| Google Gemini API | Multimodal AI and question answering |
+| Google Gen AI SDK | Gemini API integration |
+| python-dotenv | Environment variable management |
+| Git & GitHub | Version control and source code management |
+| Streamlit Community Cloud | Application deployment |
 
-## ⚙️ How It Works
+## ⚙️ Installation and Setup
 
-### 1. Transcript Extraction
-The YouTube Transcript API extracts available video transcripts.
+### 1. Clone the repository
 
-### 2. Text Chunking
-RecursiveCharacterTextSplitter divides transcripts into smaller chunks with overlapping content.
+```bash
+git clone https://github.com/mahakgupta9675-rgb/YouTube-RAG-Chatbot.git
+```
 
-### 3. Embedding Generation
-The Hugging Face Sentence Transformer model converts text chunks into numerical vector representations.
+### 2. Navigate to the project directory
 
-### 4. Vector Database
-FAISS stores the generated embeddings and enables similarity-based retrieval.
+```bash
+cd YouTube-RAG-Chatbot
+```
 
-### 5. Information Retrieval
-The retriever finds relevant transcript chunks based on the user's question.
+### 3. Create a virtual environment
 
-### 6. Answer Generation
-Google Gemini receives the retrieved context and user question through a LangChain prompt template and generates an answer.
+```bash
+python -m venv .venv
+```
 
-### 7. User Interface
-Streamlit provides an interface where users can submit YouTube URLs and ask questions about video content.
+Activate it on Windows:
 
-## 🚀 Features
+```bash
+.venv\Scripts\activate
+```
 
-- YouTube video transcript extraction.
-- Hindi and English transcript retrieval when available.
-- Semantic similarity search.
-- Context-based question answering.
-- Multilingual embedding support.
-- Interactive chatbot interface.
-- Conversation history.
-- Multiple video processing.
+### 4. Install dependencies
 
-## 🔮 Future Improvements
+```bash
+pip install -r requirements.txt
+```
 
-- Support for additional languages.
-- Improved retrieval using hybrid search.
-- Conversation memory across sessions.
-- Timestamp-based answers with video references.
+### 5. Configure your Gemini API key
+
+Create a `.env` file in the project root:
+
+```env
+GOOGLE_API_KEY=your_gemini_api_key
+```
+
+Get your API key from Google AI Studio:
+
+https://aistudio.google.com/apikey
+
+Never commit your API key to GitHub.
+
+### 6. Run the application
+
+```bash
+python -m streamlit run app.py
+```
+
+The application will open in your browser.
+
+## 💬 How to Use
+
+1. Open the application.
+2. Paste a public YouTube video URL.
+3. Click **Process Video**.
+4. Wait for the video to be accepted for processing.
+5. Enter your question in the chat interface.
+6. Receive an AI-generated answer.
+7. Ask follow-up questions about the video.
+
+## 🔐 Security
+
+- API keys are stored using environment variables.
+- Local `.env` files should be excluded from version control.
+- Streamlit Cloud secrets are used for deployed API credentials.
+
+## 🚀 Future Improvements
+
 - Video summarization.
-- Better handling of transcript extraction errors.
-- RAG evaluation using faithfulness and retrieval metrics.
+- Timestamp-based answers.
+- Better conversation memory.
+- Support for more video formats and sources.
+- Improved error handling.
+- Video processing and API usage optimization.
+- More advanced multimodal question answering.
 
 ## 👩‍💻 Author
 
 **Mahak Gupta**
 
-B.Tech – Computer Science and Engineering (AI & ML)
-
-Interested in Artificial Intelligence, Machine Learning, Generative AI, and LLM-based applications.
+GitHub: https://github.com/mahakgupta9675-rgb
 
 ---
 
-⭐ If you find this project useful, consider giving it a star!
+⭐ If you find this project interesting, consider giving the repository a star!
